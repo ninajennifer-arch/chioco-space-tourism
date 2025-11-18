@@ -1,0 +1,174 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2rem 0 2rem;
+  position: relative;
+}
+
+.logo {
+  z-index: 1000;
+}
+
+.mobileMenuButton {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 21px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1000;
+  position: relative;
+}
+
+.mobileMenuButton span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: #D0D6F9;
+  transition: all 0.3s ease;
+}
+
+.mobileMenuButton.active span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.mobileMenuButton.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobileMenuButton.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+.nav {
+  display: flex;
+}
+
+.navBackground {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(40px);
+  padding: 0 8rem 0 3rem;
+  margin-left: 2rem;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 2.7px;
+  text-transform: uppercase;
+  padding: 2.5rem 0;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.navLink:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.navLink.active {
+  border-bottom-color: #FFFFFF;
+}
+
+.navNumber {
+  font-weight: 700;
+}
+
+.navText {
+  font-weight: 400;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem 1rem 0 1rem;
+  }
+
+  .mobileMenuButton {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    transition: right 0.3s ease;
+    z-index: 999;
+  }
+
+  .nav.open {
+    right: 0;
+  }
+
+  .navBackground {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: -30%;
+    width: 130%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(40px);
+  }
+
+  .navList {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 8rem 0 0 2rem;
+    margin-left: 0;
+    width: 100%;
+    background: none;
+  }
+
+  .navLink {
+    border-bottom: none;
+    border-right: 3px solid transparent;
+    padding: 0.5rem 0;
+  }
+
+  .navLink:hover,
+  .navLink.active {
+    border-bottom: none;
+    border-right-color: #FFFFFF;
+  }
+
+  .navNumber {
+    display: inline;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    width: 80%;
+  }
+
+  .navList {
+    padding: 6rem 0 0 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .navLink {
+    font-size: 0.875rem;
+    letter-spacing: 2.36px;
+  }
+}

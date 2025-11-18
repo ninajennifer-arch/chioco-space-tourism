@@ -1,0 +1,77 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-blue: #0B0D17;
+  --light-blue: #D0D6F9;
+  --white: #FFFFFF;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Bellefair&family=Barlow+Condensed:wght@400;700&family=Barlow&display=swap');
+
+body {
+  font-family: 'Barlow', sans-serif;
+  color: var(--white);
+  background-color: var(--dark-blue);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5 {
+  font-family: 'Bellefair', serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Responsive Design */
+.desktop-only {
+  display: block;
+}
+
+.tablet-only {
+  display: none;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .desktop-only {
+    display: none;
+  }
+  
+  .tablet-only {
+    display: block;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .tablet-only {
+    display: none;
+  }
+  
+  .mobile-only {
+    display: block;
+  }
+  
+  body {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 12px;
+  }
+}
